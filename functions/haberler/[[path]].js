@@ -89,9 +89,19 @@ export async function onRequest(context) {
     return response;
   }
 
-  // Doküman bulunamazsa orijinal index.html'i dön (React SPA 404 gösterecek)
+  // Doküman bulunamazsa 404 status ile dön (Googlebot'un soft-404 / duplicate canonical saymaması için)
   if (!doc || !doc.fields) {
-    return response;
+    let notFoundHtml = await response.text();
+    notFoundHtml = notFoundHtml.replace(/<link rel="canonical"[^>]*>/i, "");
+    notFoundHtml = notFoundHtml.replace("</head>", `<meta name="robots" content="noindex, nofollow" />\n</head>`);
+    return new Response(notFoundHtml, {
+      status: 404,
+      headers: {
+        ...Object.fromEntries(response.headers),
+        "content-type": "text/html; charset=UTF-8",
+        "cache-control": "public, max-age=60"
+      }
+    });
   }
 
   const fields = doc.fields;

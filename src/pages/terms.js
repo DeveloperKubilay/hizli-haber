@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, Users, FileText, Eye, Cookie, AlertTriangle, Shield } from 'lucide-react';
 
 // Components
@@ -9,6 +9,14 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
 function Terms() {
+  const { pathname } = useLocation();
+  const isPrivacy = pathname === '/gizlilik-politikasi';
+  const pageCanonical = isPrivacy
+    ? 'https://xn--hzl-haber-vpbc.com/gizlilik-politikasi'
+    : 'https://xn--hzl-haber-vpbc.com/hizmet-sartlari';
+  const pageTitle = isPrivacy
+    ? 'Gizlilik Politikası ve KVKK Aydınlatma Metni - Hızlı Haber'
+    : 'Hizmet Şartları ve Kullanım Koşulları - Hızlı Haber';
   const pageVariants = {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
@@ -23,7 +31,7 @@ function Terms() {
   return (
     <div className="min-h-screen bg-tbackground">
       <Helmet>
-        <title>Hizmet Şartları ve Kullanım Koşulları - Hızlı Haber</title>
+        <title>{pageTitle}</title>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#16181c" />
@@ -31,17 +39,17 @@ function Terms() {
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="description" content="Hızlı Haber hizmet şartları ve kullanım koşulları. Platformun sorumlulukları, kullanıcı hakları ve gizlilik politikası hakkında detaylı bilgi." />
         <meta name="keywords" content="haber, hızlı haber, son dakika, gündem" />
-        <meta property="og:title" content="Hizmet Şartları ve Kullanım Koşulları - Hızlı Haber" />
+        <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content="Hızlı Haber platformunun kullanım şartları, gizlilik ve telif hakları hakkında detaylı bilgi alın." />
         <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://xn--hzl-haber-vpbc.com/hizmet-sartlari" />
+  <meta property="og:url" content={pageCanonical} />
   <meta property="og:image" content="https://xn--hzl-haber-vpbc.com/imgs/logos/logo192.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Hizmet Şartları ve Kullanım Koşulları - Hızlı Haber" />
+        <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content="Hızlı Haber platformunun kullanım şartları, gizlilik ve telif hakları hakkında detaylı bilgi alın." />
   <meta name="twitter:image" content="https://xn--hzl-haber-vpbc.com/imgs/logos/logo192.png" />
         <meta name="author" content="Hızlı Haber Ekibi" />
-  <link rel="canonical" href="https://xn--hzl-haber-vpbc.com/hizmet-sartlari" />
+  <link rel="canonical" href={pageCanonical} />
         <link rel="icon" href="/imgs/logos/logo64.png" sizes="64x64" type="image/png" />
         <link rel="icon" href="/imgs/logos/logo128.png" sizes="128x128" type="image/png" />
         <link rel="icon" href="/imgs/logos/logo180.png" sizes="180x180" type="image/png" />
