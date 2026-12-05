@@ -10,7 +10,7 @@ workflows:
   scheduled-deploy:
     triggers:
       - schedule:
-          cron: "0 5,11,17,21 * * *"
+          cron: "0 16 * * *" # Her gün 19:00 TRT (UTC+3) - TR akşam yoğun saati
           filters:
             branches:
               only:
